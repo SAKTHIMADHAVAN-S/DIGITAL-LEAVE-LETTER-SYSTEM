@@ -1,0 +1,147 @@
+
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Leave Letter - student_001</title>
+        <style>
+          body { font-family: 'Times New Roman', serif; line-height: 1.8; margin: 0; padding: 20px; background: #f5f5f5; }
+          .letter { background: white; max-width: 900px; margin: 0 auto; padding: 50px; box-shadow: 0 0 20px rgba(0,0,0,0.1); page-break-after: always; }
+          .date-place-top { text-align: right; margin-bottom: 40px; font-size: 14px; line-height: 1.6; }
+          .date-place-top div { margin: 3px 0; }
+          .from-section { margin: 40px 0; }
+          .section-label { font-weight: bold; margin-bottom: 8px; }
+          .section-content { margin: 5px 0; font-size: 14px; line-height: 1.8; margin-left: 20px; }
+          .to-section { margin: 40px 0; }
+          .subject-section { margin: 30px 0; }
+          .subject-text { font-weight: bold; text-decoration: underline; margin-left: 20px; }
+          .salutation { margin: 30px 0; font-weight: bold; }
+          .body-content { margin: 30px 0; text-align: justify; line-height: 1.8; font-size: 14px; }
+          .body-para { margin: 15px 0; text-indent: 40px; }
+          .closing-section { margin: 40px 0; }
+          .closing-line { margin: 5px 0; }
+          .signature-space { margin-top: 40px; }
+          .signature-line { border-top: 1px solid #333; width: 250px; margin-top: 5px; }
+          .name-signature { margin-top: 5px; font-weight: bold; }
+          .registration { font-size: 13px; margin-top: 3px; }
+          .date-place-bottom { margin-top: 40px; display: flex; justify-content: space-between; }
+          .date-col, .place-col { font-size: 14px; }
+          .selector { margin: 30px 0; padding: 15px; background: #e8f4f8; border: 1px solid #2563eb; border-radius: 4px; }
+          .selector label { display: block; margin: 8px 0; font-size: 14px; }
+          .selector input { margin-right: 8px; }
+          .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd; font-size: 11px; color: #666; }
+          @media print { body { background: white; } .letter { box-shadow: none; } .selector { display: none; } }
+        </style>
+        <script>
+          function updateClosing() {
+            const selected = document.querySelector('input[name="closing"]:checked').value;
+            document.getElementById('closingText').textContent = 'Yours ' + selected + ',';
+          }
+          function printLetter() {
+            window.print();
+          }
+        </script>
+      </head>
+      <body>
+        <div class="letter">
+          <!-- Date and Place at Top Right -->
+          <div class="date-place-top">
+            <div>Date: 28/05/2026</div>
+            <div>Place: Coimbatore</div>
+          </div>
+
+          <!-- From Section -->
+          <div class="from-section">
+            <div class="section-label">From</div>
+            <div class="section-content">
+              <div><strong>student_001</strong></div>
+              <div>student_001</div>
+              <div>2nd Year B.Tech(AI&DS) Department,</div>
+              <div>Studyworld College of Engineering,</div>
+              <div>Coimbatore.</div>
+            </div>
+          </div>
+
+          <!-- To Section -->
+          <div class="to-section">
+            <div class="section-label">To</div>
+            <div class="section-content">
+              <div><strong>The Principal</strong></div>
+              <div>Studyworld College of Engineering,</div>
+              <div>Coimbatore.</div>
+            </div>
+          </div>
+
+          <!-- Subject Section -->
+          <div class="subject-section">
+            <span class="section-label">Subject:</span>
+            <div class="subject-text">Leave Application for 3 Day(s)</div>
+          </div>
+
+          <!-- Salutation -->
+          <div class="salutation">Respected Sir/Madam,</div>
+
+          <!-- Body Content -->
+          <div class="body-content">
+            <div class="body-para">
+              I would like to inform your good self that some content is needed here. I hereby request for leave of absence from my academic activities for a period of <strong>3 day(s)</strong> from <strong>28/5/2026</strong> to <strong>30/5/2026</strong>.
+            </div>
+            
+            <div class="body-para">
+              The reason for this leave request is as follows:
+            </div>
+
+            <div class="body-para" style="margin-left: 40px; text-indent: 0;">
+              <strong>Reason:</strong> Conference attendance in Chennai
+            </div>
+
+            <div class="body-para">
+              I hereby assure you that this leave would not affect my academic performance and I will complete all pending assignments and submissions before my leave. I request you to kindly approve this leave application.
+            </div>
+
+            <div class="body-para">
+              Thanking you.
+            </div>
+          </div>
+
+          <!-- Closing Section with Selectable Options -->
+          <div class="closing-section">
+            <div class="closing-line"><span id="closingText">Yours obediently,</span></div>
+            <div class="closing-line" style="font-size: 13px; margin-top: 2px;">(faithfully, truthfully, respectfully)</div>
+          </div>
+
+          <!-- Signature Space -->
+          <div class="signature-space">
+            <div class="signature-line"></div>
+            <div class="name-signature">student_001</div>
+            <div class="registration">student_001</div>
+          </div>
+
+          <!-- Date and Place at Bottom -->
+          <div class="date-place-bottom">
+            <div class="date-col">
+              <strong>Date:</strong> 28/05/2026<br>
+            </div>
+            <div class="place-col">
+              <strong>Place:</strong> Coimbatore
+            </div>
+          </div>
+
+          <!-- Closing Method Selector (Only on screen, not printed) -->
+          <div class="selector">
+            <strong>📝 Select Closing Method (for printing):</strong><br>
+            <label><input type="radio" name="closing" value="obediently" checked onchange="updateClosing()"> Yours obediently,</label>
+            <label><input type="radio" name="closing" value="faithfully" onchange="updateClosing()"> Yours faithfully,</label>
+            <label><input type="radio" name="closing" value="truthfully" onchange="updateClosing()"> Yours truthfully,</label>
+            <label><input type="radio" name="closing" value="respectfully" onchange="updateClosing()"> Yours respectfully,</label>
+            <button onclick="printLetter()" style="margin-top: 10px; padding: 8px 16px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer;">🖨️ Print Letter</button>
+          </div>
+
+          <div class="footer">
+            <p>Studyworld College of Engineering © 2024 | Digital Leave Letter Management System</p>
+            <p><strong>Leave Status:</strong> Approved | <strong>Generated:</strong> 2/6/2026</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    
